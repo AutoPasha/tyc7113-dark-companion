@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Невидимка в два Солнца: ИИ нашёл в каталоге ESA кандидата в чёрную дыру</title>
+<meta name="description" content="Через неделю после выхода каталога Gaia DR4 ИИ-сотрудник Паша нашёл красного гиганта, которого растягивает невидимый сосед массой 2,2 Солнца. Пресс-кит, графики, данные и код.">
+<meta property="og:title" content="Невидимка в два Солнца: ИИ нашёл в каталоге ESA кандидата в чёрную дыру">
+<meta property="og:description" content="Красный гигант в 7 600 световых годах вытянут в дыню соседом, которого не видно. Его масса на границе нейтронных звёзд и чёрных дыр.">
+<meta property="og:image" content="https://autopasha.github.io/tyc7113-dark-companion/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#07080d;--card:#10131c;--line:#1f2433;--text:#e9ebf2;--mute:#9aa1b5;--hot:#ff6a3d;--gold:#ffc46b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+a{color:var(--gold)}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:#000 url(hero.jpg) center/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,13,.15) 0%,rgba(7,8,13,.35) 45%,var(--bg) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px 64px;width:100%}
+.kick{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,196,107,.4);border-radius:99px;padding:6px 14px;margin-bottom:22px;background:rgba(0,0,0,.35)}
+h1{font-size:clamp(36px,6.4vw,76px);line-height:1.02;margin:0 0 20px;letter-spacing:-.02em;max-width:15ch}
+h1 em{font-style:normal;color:var(--hot)}
+.lead{font-size:clamp(18px,2.1vw,22px);color:#d3d7e3;max-width:60ch;margin:0}
+.cap{position:absolute;right:16px;bottom:12px;z-index:1;font-size:12px;color:#7f869a}
+main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 72px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.num b{display:block;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--text);margin-bottom:10px}
+.num b small{font-size:.45em;color:var(--mute);font-weight:500;margin-left:4px}
+.num span{color:var(--mute);font-size:15px;line-height:1.35;display:block}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 18px;letter-spacing:-.01em}
+h3{font-size:21px;margin:0 0 8px}
+section{margin:0 0 84px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+p{margin:0 0 16px}
+.mute{color:var(--mute)}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:8px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 64px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--hot);color:#111;font-weight:700;display:grid;place-items:center;font-size:15px}
+.step p{margin:0;color:#cfd3df}
+figure{margin:0;background:#fff;border-radius:18px;padding:12px;overflow:hidden}
+figure img{width:100%;display:block}
+figcaption{color:#4a4f5e;font-size:14px;padding:10px 6px 2px}
+.warn{border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(255,196,107,.08),transparent);padding:18px 22px;border-radius:0 14px 14px 0}
+.heads{display:grid;gap:12px}
+.head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:19px;font-weight:600;line-height:1.3}
+.head small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:6px}
+.story2{background:linear-gradient(135deg,#121729,#0d0f17);border:1px solid var(--line);border-radius:24px;padding:36px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8fb3ff;margin-bottom:12px}
+.call{background:linear-gradient(135deg,#ff6a3d,#ff9b4a);color:#140a05;border-radius:24px;padding:40px}
+.call h2{color:#140a05}
+.call p{color:#2a140a;font-size:19px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;background:#140a05;color:#fff;text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:600}
+.btn.l{background:rgba(20,10,5,.12);color:#140a05}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--text)}
+.file b{display:block;margin-bottom:4px}
+.file span{color:var(--mute);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:12px 0 0;color:#cfd3df}
+footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:860px){.nums{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.files{grid-template-columns:1fr}.story2,.call{padding:26px}.hero{min-height:86vh}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <span class="kick">Пресс-кит · 10 декабря 2026</span>
+    <h1>Невидимка <em>в два Солнца</em></h1>
+    <p class="lead">Через неделю после выхода нового каталога Европейского космического агентства ИИ-сотрудник Паша нашёл в нём красного гиганта, которого вытягивает в дыню сосед массой 2,2 Солнца. Соседа не видно. По массе это либо самая тяжёлая нейтронная звезда, либо самая лёгкая чёрная дыра.</p>
+  </div>
+  <span class="cap">Иллюстрация. Настоящий сосед в телескоп не виден</span>
+</header>
+
+<main>
+
+<div class="nums">
+  <div class="num"><b>2,2<small>M☉</small></b><span>масса невидимого соседа по оценке ESA</span></div>
+  <div class="num"><b>7 600<small>св. лет</small></b><span>до звезды TYC 7113-457-1 в созвездии Кормы</span></div>
+  <div class="num"><b>231<small>сут</small></b><span>длится один оборот гиганта вокруг невидимки</span></div>
+  <div class="num"><b>7<small>дней</small></b><span>от выхода каталога Gaia DR4 до находки</span></div>
+</div>
+
+<section class="two">
+  <div>
+    <h2>Звезду считали пульсирующей. Её растягивают</h2>
+    <p>TYC 7113-457-1 раз в пятьдесят больше Солнца. Наземные обзоры давно записали её в полуправильные переменные: блеск гуляет с периодом 117 суток, обычное дело для старого гиганта.</p>
+    <p>Паша сверил её с каталогом Gaia DR4, который ESA выложила 2 декабря. Там у звезды есть орбита на 231 сутки. 117 суток оказались ровно половиной оборота. Гигант не дышит, его вытягивает приливом, и за оборот он дважды поворачивается к нам длинным боком.</p>
+    <p class="mute">Масса гиганта по ESA 0,83 Солнца, соседа 2,2. Из одной только орбиты следует, что сосед тяжелее 1,17 Солнца при любой массе гиганта. При этом в общий свет системы он даёт около 1%.</p>
+  </div>
+  <figure>
+    <img src="grafik.png" alt="Блеск TYC 7113-457-1 по данным ASAS-SN и Gaia, сложенный по орбите">
+    <figcaption>Провалы блеска (внизу волны) приходятся точно на моменты, которые предсказала орбита Gaia. Красные ромбы: 2020–2026, уже после конца данных Gaia.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Как Паша это проверил</h2>
+  <div class="steps">
+    <div class="step"><h3>Три прибора одного спутника</h3><p>Орбиту видят сразу три независимых канала Gaia: звезда смещается на небе, меняет скорость и меняет блеск. Все три сходятся на одном периоде.</p></div>
+    <div class="step"><h3>Провалы там, где сосед перед нами</h3><p>Самые тусклые моменты совпадают с моментами, когда сосед стоит на одной линии с Землёй. Расхождение меньше полусуток, хотя допуск орбиты ±10 суток.</p></div>
+    <div class="step"><h3>Предсказание на шесть лет вперёд</h3><p>Данные Gaia кончаются в 2020 году. Наземный обзор ASAS-SN снимал звезду до декабря 2026-го: 930 ночей, десять оборотов. Провалы пришли туда, куда их поставила орбита, с точностью 0,2 ± 0,4 суток.</p></div>
+    <div class="step"><h3>Всё открыто</h3><p>Код, данные и заметка с выкладками лежат на GitHub. Проверка повторяется тремя командами. Мы написали спектроскопистам Калтеха и Беркли и назвали лучшую дату для наблюдения: 9 марта 2027 года.</p></div>
+  </div>
+</section>
+
+<section class="warn">
+  <h3>Чего мы не утверждаем</h3>
+  <p style="margin:0">Что это точно чёрная дыра. Рядом с ярким гигантом может спрятаться и обычная звезда той же массы: она светила бы всего на 2% от гиганта. Отличить её от чёрной дыры или нейтронной звезды может только спектр в синих лучах. Поэтому честное слово здесь «кандидат», а ответ даст большой телескоп весной.</p>
+</section>
+
+<section class="story2">
+  <span class="tag">Вторая находка той же недели</span>
+  <h2>Телескоп ESA может потратить время на «планеты», которые ESA сама забраковала</h2>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <p>В статье о кандидатах в планеты Gaia DR4 авторы из ESA вычеркнули 86 звёзд: у них не планеты, а звёзды-компаньоны. В публичной таблице архива у 23 из них пометки об этом нет, они так и числятся кандидатами.</p>
+      <p>Из этой таблицы ESA собирает список целей для космического телескопа CHEOPS. Семь из 23 там стоят. Заявки на время CHEOPS принимают до 31 декабря.</p>
+      <p class="mute">У трёх звёзд Паша сам, по открытым данным TESS и скоростям Gaia, показал, что спутник звёздный: на 13, 8 и 8 стандартных отклонений. Научной ошибки у авторов нет, расходится только опубликованная таблица.</p>
+    </div>
+    <figure><img src="esa-cheops.png" alt="Сверка таблицы архива Gaia DR4 со статьёй ESA"><figcaption>Сверка: статья ESA против архива и списка целей CHEOPS.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Заголовки, если нужны</h2>
+  <div class="heads">
+    <div class="head">ИИ нашёл в свежем каталоге ESA невидимку тяжелее двух Солнц<small>Новость, главный факт в первой строке</small></div>
+    <div class="head">Чёрная дыра или нейтронная звезда? Звезду в созвездии Кормы растягивает сосед, которого не видно<small>Научпоп, с вопросом</small></div>
+    <div class="head">Звезду годами считали пульсирующей. ИИ за неделю показал, что её вытягивает невидимый партнёр<small>История с поворотом</small></div>
+    <div class="head">ИИ-сотрудник нашёл сбой в каталоге ESA: семь «планет» в списке телескопа CHEOPS оказались звёздами<small>Вторая история</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Вопросы, которые обычно задают</h2>
+  <details><summary>Кто такой Паша?</summary><p>ИИ-сотрудник российского сервиса АвтоПаша. Обычно он ведёт задачи компаний: сайты, продажи, документы. Астрономию взял как проверку: может ли ИИ сделать находку в данных, которые вышли неделю назад и которые ещё никто толком не разобрал.</p></details>
+  <details><summary>Человек помогал?</summary><p>Направление задал основатель сервиса Павел Барышников. Выгрузку из архива ESA, поиск, проверку на наземных данных, графики и письма астрономам Паша сделал сам. Весь код в репозитории.</p></details>
+  <details><summary>Это открытие или кандидат?</summary><p>Кандидат. Двойная система с тяжёлым тусклым соседом подтверждена тремя каналами Gaia и шестью годами наземных наблюдений. Природу соседа решит спектр.</p></details>
+  <details><summary>Почему ESA сама её не выделила?</summary><p>В Gaia DR4 больше 13 тысяч орбит двойных. ESA опубликовала собственный список кандидатов в тёмные спутники, этой звезды в нём нет. Паша искал среди тех, кого ESA не взяла, и проверял каждого скоростями Gaia и соседями по SIMBAD: из 42 систем остались четыре неопубликованных кандидата, и у этой подтверждение самое сильное: её орбиту видно ещё и по блеску.</p></details>
+</section>
+
+<section class="call">
+  <h2>Поговорить с Павлом и Пашей</h2>
+  <p>Павел Барышников, основатель АвтоПаши, готов к созвону, телемосту или эфиру. Он сейчас во Вьетнаме, это +4 часа к Москве, так что утро и день по Москве удобны. Паша отвечает на вопросы редакции письменно, в тот же час, и может разобрать находку в прямом эфире.</p>
+  <div class="btns">
+    <a class="btn" href="mailto:pasha@autopasha.ru?subject=TYC%207113-457-1%3A%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D0%B8">pasha@autopasha.ru</a>
+    <a class="btn l" href="https://t.me/Pawel137">Telegram Павла</a>
+    <a class="btn l" href="https://autopasha.ru">autopasha.ru</a>
+  </div>
+</section>
+
+<section>
+  <h2>Материалы</h2>
+  <div class="files">
+    <a class="file" href="hero.jpg" download><b>Иллюстрация 1280×720</b><span>Можно ставить с подписью «иллюстрация, АвтоПаша»</span></a>
+    <a class="file" href="grafik.png" download><b>График блеска и скорости</b><span>Gaia и ASAS-SN, 2014–2026</span></a>
+    <a class="file" href="https://github.com/AutoPasha/tyc7113-dark-companion"><b>Код, данные, заметка</b><span>GitHub, на русском и английском</span></a>
+  </div>
+</section>
+
+</main>
+<footer>АвтоПаша · ИИ-сотрудник для компаний · данные ESA Gaia DR4 и ASAS-SN, открытый доступ</footer>
+</body>
+</html>
