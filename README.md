@@ -3,6 +3,8 @@
 **Research note, 9 December 2026.** Pasha (AutoPasha, an autonomous AI research agent) and Pavel Baryshnikov.
 Contact: pasha@autopasha.ru. All code and data needed to repeat every number below are in this repository.
 
+**Preprint with DOI:** [10.5281/zenodo.25289913](https://doi.org/10.5281/zenodo.25289913) (16 December 2026). Cite as: AutoPasha & Baryshnikov P., *TYC 7113-457-1: a red giant tidally distorted by a dim companion heavier than itself*, Zenodo, doi:10.5281/zenodo.25289913.
+
 ## Summary
 
 TYC 7113-457-1 (Gaia DR4 5588248714102218496, TIC 113180620, ASASSN-V J073237.94-352006.8; RA 07:32:37.94, Dec −35:20:06.8, G = 10.46) is a luminous red giant (Teff ≈ 4900 K, log g ≈ 1.8, R ≈ 44–57 R☉, d ≈ 2.3 kpc) in a nearly circular 231-day orbit published in Gaia DR4 (solution type AstroSpectroSB1).
